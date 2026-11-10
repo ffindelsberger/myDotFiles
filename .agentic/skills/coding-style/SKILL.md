@@ -24,14 +24,6 @@ Baseline coding conventions applicable across projects.
 - Setting up linting, formatting, or type-checking rules
 - Onboarding new contributors to coding conventions
 
-## Scope Boundaries
-
-Activate this skill for:
-
-Do not use this skill as the primary source for:
-- backend architecture, API design, database layering or generell System Architecture
-- domain-specific framework guidance
-
 ## Code Quality Principles
 
 ### 1. Readability First
@@ -57,6 +49,8 @@ Typescript ist just the Language the Examples are written in.
 Give things names that make their purpose or intent understandable to a new reader, even someone on a different team than the owners. Do not worry about saving horizontal space as it is far more important to make your code immediately understandable by a new reader.
 
 Consider the context in which the name will be used. A name should be descriptive even if it is used far from the code that makes it available for use. However, a name should not distract the reader by repeating information that's present in the immediate context. Generally, this means that descriptiveness should be proportional to the name's scope of visibility. A free function declared in a header should probably mention the header's library, while a local variable probably shouldn't explain what function it's within.
+
+Do not abbreviate variable names, unless the variable is a primitive integer type used as an argument to a sort function or matrix calculation. Use long form arguments in scripts: --force, not -f. Single letter flags are for interactive usage.
 
 Minimize the use of abbreviations that would likely be unknown to someone outside your project (especially acronyms and initialisms). Do not abbreviate by deleting letters within a word. Note that certain universally-known abbreviations are OK, such as i for a loop index and T for a template parameter.
 
@@ -258,7 +252,7 @@ if (user) {
   }
 }
 
-// PASS: GOOD: Early returns
+// PASS: GOOD: Early returns / Guard Clauses
 if (!user) return
 if (!user.isAdmin) return
 if (!market) return
