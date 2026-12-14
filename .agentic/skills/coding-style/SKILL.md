@@ -1,6 +1,6 @@
 ---
 name: coding-style
-description: Apply coding conventions. Use when writing, modifying, refactoring, or reviewing source code.
+description: Use when writing, modifying, refactoring, or reviewing source code. Apply coding conventions. 
 ---
 
 # Coding Standards & Best Practices
@@ -33,7 +33,7 @@ Baseline coding conventions applicable across projects.
 ### 2. KISS (Keep It Simple, Stupid)
 - Easy to understand > clever code
 
-### 4. YAGNI (You Aren't Gonna Need It)
+### 3. YAGNI (You Aren't Gonna Need It)
 - Don't build features before they're needed
 - Avoid speculative generality
 - Add complexity only when required
@@ -41,8 +41,8 @@ Baseline coding conventions applicable across projects.
 
 ## Standards
 
-Currently the Coding Standards are expressed in Typescripts/Javascript or other Languages. The Rules are meant to be Language Agnostic and should be applied to every coding Language.
-Typescript ist just the Language the Examples are written in.
+Currently the Coding Standards are expressed in TypeScript/JavaScript or other Languages. The Rules are meant to be Language Agnostic and should be applied to every coding Language.
+TypeScript is just the Language the Examples are written in.
 
 ### Naming Conventions
 
@@ -83,6 +83,8 @@ function email(e) { }
 ```
 
 ## API Design Standards
+
+These also apply to all languages, the generic concept translates to other languages
 
 ### REST API Conventions
 
@@ -163,7 +165,7 @@ export async function POST(request: Request) {
 ### Project Structure
 
 Organize by domain, not by layer or by type.
-Generelly follow a approach some would describe adjacent do Domain driven design, structure by feature/design.
+Generally follow an approach some would describe as adjacent to Domain-Driven Design, structure by feature/design.
 
 ```
 src/
