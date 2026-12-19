@@ -41,6 +41,13 @@ return {
   {
     "folke/todo-comments.nvim",
     dependencies = { "nvim-lua/plenary.nvim" },
+    keys = {
+      {
+        "<leader>tT",
+        "<cmd>Trouble todo toggle<cr>",
+        desc = "Todos (Trouble)",
+      },
+    },
     opts = {
       -- your configuration comes here
       -- or leave it empty to use the default settings
