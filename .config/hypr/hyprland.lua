@@ -9,7 +9,7 @@ hl.monitor({
 })
 
 hl.monitor({
-	output    = "DP-2",
+	output    = "DP-1",
 	mode      = "3840x2160@120.00",
 	position  = "auto-left",
 	scale     = 1.33,
@@ -17,7 +17,7 @@ hl.monitor({
 })
 
 hl.monitor({
-	output    = "DP-1",
+	output    = "DP-2",
 	mode      = "3840x2160@60.00",
 	position  = "auto",
 	scale     = 1.33,
@@ -29,8 +29,12 @@ hl.monitor({
 -------------------
 
 hl.on("hyprland.start", function()
+	-- Hex's user service needs the Wayland session to paste and show its HUD.
+	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("waybar & hyprpaper")
+	-- XWayland has no primary monitor by default; Steam games use it to pick their display.
+	hl.exec_cmd("xrandr --output DP-1 --primary")
 
 	-- Give hyprpaper two seconds to start before setting the wallpaper.
 	hl.exec_cmd("sleep 2 ; /home/florian/data/git/myDotFiles/scripts/random_wallpaper.sh")
@@ -233,6 +237,10 @@ hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("bash /home/florian/.config/hypr/scri
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("bash /home/florian/.config/hypr/scripts/kitty-directory.sh"))
 hl.bind(mainMod .. " + R", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
+-- hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("voxtype record toggle"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("hex dictation toggle"))
+-- Hex Annotate (screen + voice + ink capture); F9 is Hex's default
+hl.bind("F9", hl.dsp.global("anomaly.hex:capture"))
 
 -- Move focus with mainMod + vim keys
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
@@ -300,6 +308,13 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name   = "jetbrains-toolbox",
+	match  = { class = "^jetbrains-toolbox$" },
+	float  = true,
+	center = true,
+})
+
+hl.window_rule({
 	match = { class = "^anki$" },
 	float = true,
 })
@@ -352,3 +367,4 @@ hl.window_rule({
 	move  = "20 monitor_h-120",
 	float = true,
 })
+pcall(require, "/home/florian/.config/hypr/openwhispr-binds.lua")
