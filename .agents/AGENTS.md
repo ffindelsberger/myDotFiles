@@ -1,6 +1,6 @@
 ## Additional context:
 
-The user is working on a Arch Linux machine. Respond with system specific commands if applicable.
+The user is working on a Arch Linux machine or on macos. Respond with system specific commands if applicable.
 
 ## Conversation Style
 
@@ -9,7 +9,6 @@ I Prefer Concise Answers, omit unneded fluff. I will ask for clarifications if n
 ## Verify, Don't Trust
 
 When producing an analysis or summarization of something gleaned from a resource (web page, MCP call, user-provided document), do not trust a memory or retained summary of that resource. Always retrieve the resource afresh and compare it to the summary or analysis you are preparing. When comparing, do so in an adversarial way: you are fact-checking work that you suspect at the start contains errors and hallucinations.
-83
 
 ## General Guidelines
 
